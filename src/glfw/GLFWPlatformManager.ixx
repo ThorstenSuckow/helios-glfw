@@ -399,7 +399,7 @@ export namespace helios::glfw {
                 if (auto entity = entityManager.entity(windowHandle)) {
 
                     if (auto* wsc = entity->template get<Size2DComponent>()) {
-                        entity->setTrackedValue(wsc, windowSize);
+                        entity->track(wsc)->setValue(windowSize);
                     }
                     if (auto* fbc =  entity->template get<RenderTargetBindingComponent>()) {
                         auto renderTargetHandle = fbc->targetHandle();
@@ -407,7 +407,7 @@ export namespace helios::glfw {
                         auto fsc = renderTarget->template get<Size2DComponent>();
 
                         logger_.info("Setting renderTarget size to {0},{1}", renderTargetSize[0], renderTargetSize[1]);
-                        renderTarget->setTrackedValue(fsc, renderTargetSize);
+                        renderTarget->track(fsc)->setValue(renderTargetSize);
                     }
                 }
 
