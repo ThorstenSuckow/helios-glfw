@@ -470,7 +470,7 @@ export namespace helios::glfw {
                 }
 
                 glfwDestroyWindow(glfw->handle);
-                [[maybe_unused]] bool destroyed = entityManager.destroy(cmd.windowHandle);
+                [[maybe_unused]] const bool destroyed = entityManager.destroy(cmd.windowHandle);
                 assert(destroyed && "Failed to destroy entity");
             }
 
