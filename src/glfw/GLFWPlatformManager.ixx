@@ -66,7 +66,7 @@ export namespace helios::glfw {
         using RenderTargetHandle = typename TRenderHandles::RenderTargetHandle;
         using UpdateContext = helios::engine::runtime::gameloop::types::UpdateContext;
         using RenderTargetSize = engine::rendering::common::types::RenderTargetSize;
-        using RenderTargetBindingComponent = engine::rendering::common::components::RenderTargetBindingComponent<TRenderHandles>;
+        using RenderTargetBindingComponent = rendering::RenderTargetBindingComponent<TRenderHandles>;
 
         template<typename TMemberHandle, typename TRead, typename TWrite, typename TFilter = ecs::entity::query::Filter<ecs::entity::query::AnyDirty<>>>
         using Query = ecs::entity::query::Query<TMemberHandle, TRead, TWrite, TFilter>;
